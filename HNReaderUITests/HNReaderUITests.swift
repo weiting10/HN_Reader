@@ -1,43 +1,61 @@
-//
-//  HNReaderUITests.swift
-//  HNReaderUITests
-//
-//  Created by Tan, Weiting on 12/10/26.
-//
-
 import XCTest
 
+/// UI tests run with -UITestMockData, so they use the sample stories, not the network.
 final class HNReaderUITests: XCTestCase {
 
+    private let firstTitle = "Show HN: I built a tiny SwiftUI reader for Hacker News"
+
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
         continueAfterFailure = false
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    private func launchApp() -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments = ["-UITestMockData", "-AppleLanguages", "(en)"]
         app.launch()
-
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+        return app
     }
 
     @MainActor
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
-        }
+    func testTopStoriesListOpensDetailWithComments() {
+        let app = launchApp()
+        app.buttons["feed-top"].tap()
+
+        let firstStory = app.staticTexts[firstTitle]
+        XCTAssertTrue(firstStory.waitForExistence(timeout: 5))
+        firstStory.tap()
+
+        XCTAssertTrue(app.navigationBars["Story"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["sample_dev"].exists)
+        XCTAssertTrue(app.staticTexts["reader_one"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSavedStoryAppearsInSaved() {
+        let app = launchApp()
+        app.buttons["feed-top"].tap()
+        app.staticTexts[firstTitle].firstMatch.tap()
+
+        let toggle = app.buttons["bookmarkToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        if toggle.label != "Remove from Saved" { toggle.tap() }
+
+        app.navigationBars.buttons.element(boundBy: 0).tap() // back to list
+        app.navigationBars.buttons.element(boundBy: 0).tap() // back to home
+        app.buttons["savedButton"].tap()
+        XCTAssertTrue(app.staticTexts[firstTitle].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSettingsAndAboutOpen() {
+        let app = launchApp()
+        app.buttons["settingsButton"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["reminderToggle"].exists)
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.buttons["infoButton"].tap()
+        XCTAssertTrue(app.navigationBars["About"].waitForExistence(timeout: 5))
     }
 }
