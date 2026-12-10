@@ -706,6 +706,7 @@
       }
     },
     "Send test notification in 5 seconds" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
