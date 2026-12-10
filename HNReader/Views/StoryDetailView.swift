@@ -13,7 +13,8 @@ struct StoryDetailView: View {
     }
 
     @State private var commentState: CommentState = .loading
-    @State private var showScore = false
+    @State private var displayedScore = 0
+    @AppStorage(SettingsKeys.showDomain) private var showDomain = true
 
     private var isSaved: Bool { bookmarks.contains(story) }
 
@@ -23,15 +24,16 @@ struct StoryDetailView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(story.title)
                         .font(.title3.bold())
-                    if let domain = story.domain {
+                    if showDomain, let domain = story.domain {
                         Text(domain)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
-                    Text("\(showScore ? story.score : 0) points")
+                    Text("\(displayedScore) points")
                         .font(.title2.bold().monospacedDigit())
                         .foregroundStyle(Color.accentColor)
-                        .contentTransition(.numericText())
+                        .contentTransition(.numericText(value: Double(displayedScore)))
+                        .accessibilityIdentifier("scoreLabel")
                 }
                 .padding(.vertical, 4)
             }
@@ -85,9 +87,22 @@ struct StoryDetailView: View {
                 .accessibilityIdentifier("bookmarkToggle")
             }
         }
-        .task {
-            withAnimation(.easeOut(duration: 0.8)) { showScore = true }
-            await loadComments()
+        .task { await countUpScore() }
+        .task { await loadComments() }
+    }
+
+    /// Animation: the score counts up from 0 to the real value when the page opens.
+    private func countUpScore() async {
+        guard displayedScore != story.score else { return }
+        displayedScore = 0
+        try? await Task.sleep(for: .milliseconds(300))   // let the push animation finish
+        let steps = 30
+        for step in 1...steps {
+            try? await Task.sleep(for: .milliseconds(30))
+            if Task.isCancelled { return }
+            withAnimation(.snappy(duration: 0.1)) {
+                displayedScore = story.score * step / steps
+            }
         }
     }
 

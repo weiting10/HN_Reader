@@ -40,10 +40,6 @@ struct SettingsView: View {
             Section {
                 Toggle("Daily digest reminder", isOn: $reminderOn)
                     .accessibilityIdentifier("reminderToggle")
-                Button("Send test notification in 5 seconds") {
-                    Task { await NotificationManager.sendTestNotification() }
-                }
-                .disabled(!reminderOn)
             } header: {
                 Text("Notifications")
             } footer: {

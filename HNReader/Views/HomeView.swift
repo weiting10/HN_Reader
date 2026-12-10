@@ -34,11 +34,11 @@ struct HomeView: View {
                         .accessibilityIdentifier("feed-\(feed.rawValue)")
                     }
 
-                    // CUSTOM FEATURE (add on the feature branch):
-                    // NavigationLink(value: Route.filter) {
-                    //     HomeButtonLabel(title: "Story Filter", systemImage: "line.3.horizontal.decrease.circle")
-                    // }
-                    // .accessibilityIdentifier("filterButton")
+                    // Custom feature: Story Filter
+                    NavigationLink(value: Route.filter) {
+                        HomeButtonLabel(title: "Story Filter", systemImage: "line.3.horizontal.decrease.circle")
+                    }
+                    .accessibilityIdentifier("filterButton")
 
                     NavigationLink(value: Route.saved) {
                         HomeButtonLabel(title: "Saved", systemImage: "bookmark")

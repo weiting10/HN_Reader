@@ -8,7 +8,7 @@ enum Route: Hashable {
     case saved
     case settings
     case about
-    // CUSTOM FEATURE (feature branch): add `case filter`
+    case filter                     // custom feature: Story Filter
 }
 
 struct RootView: View {
@@ -23,7 +23,7 @@ struct RootView: View {
                     case .saved: SavedView()
                     case .settings: SettingsView()
                     case .about: InfoView()
-                    // CUSTOM FEATURE (feature branch): case .filter: StoryFilterView()
+                    case .filter: StoryFilterView()
                     }
                 }
                 .navigationDestination(for: Story.self) { story in

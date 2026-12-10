@@ -2,7 +2,6 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%lld matching stories" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -259,7 +258,6 @@
       }
     },
     "Feed" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -308,7 +306,6 @@
       }
     },
     "Filters" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -357,7 +354,6 @@
       }
     },
     "Keyword (e.g. Swift, AI, GPU)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -422,7 +418,6 @@
       }
     },
     "Minimum score: %lld" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -519,7 +514,6 @@
       }
     },
     "No stories match these filters." : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -632,7 +626,6 @@
       }
     },
     "Posted in the last 24 hours" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -825,7 +818,6 @@
       }
     },
     "Story Filter" : {
-      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
